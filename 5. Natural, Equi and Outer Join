@@ -1,0 +1,60 @@
+CREATE TABLE Student (
+    roll_no NUMBER(5) PRIMARY KEY,
+    stu_name VARCHAR2(10),
+    course VARCHAR2(10),
+    dept VARCHAR2(10),
+    age NUMBER(3)
+);
+
+CREATE TABLE Course (
+    roll_no NUMBER(5),
+    course_id VARCHAR2(10),
+    course_name VARCHAR2(10),
+    faculty VARCHAR2(10),
+    semester NUMBER(2),
+    FOREIGN KEY (roll_no) REFERENCES Student(roll_no)
+);
+
+INSERT INTO Student VALUES (101, 'SAM', 'MCA', 'COMPUTER', 21);
+INSERT INTO Student VALUES (102, 'ARUL', 'BCA', 'COMPUTER', 20);
+INSERT INTO Student VALUES (103, 'PRIYA', 'MBA', 'MANAGEMENT', 22);
+INSERT INTO Student VALUES (104, 'KUMAR', 'BCA', 'COMPUTER', 21);
+INSERT INTO Student VALUES (105, 'RAJ', 'MCA', 'COMPUTER', 23);
+
+INSERT INTO Course VALUES (101, 'C101', 'JAVA', 'SANKAR', 1);
+INSERT INTO Course VALUES (102, 'C102', 'PYTHON', 'BALA', 2);
+INSERT INTO Course VALUES (103, 'C103', 'DBMS', 'KUMAR', 1);
+INSERT INTO Course VALUES (104, 'C104', 'C', 'RAJA', 2);
+INSERT INTO Course VALUES (105, 'C105', 'ORACLE', 'ARUN', 3);
+
+SELECT * FROM Student;
+SELECT * FROM Course;
+
+--  NATURAL JOIN
+SELECT *
+FROM Student
+NATURAL JOIN Course;
+
+--  EQUI JOIN
+SELECT Student.roll_no, stu_name, course_name, faculty
+FROM Student
+JOIN Course
+ON Student.roll_no = Course.roll_no;
+
+-- LEFT OUTER JOIN
+SELECT Student.roll_no, stu_name, course_name
+FROM Student
+LEFT OUTER JOIN Course
+ON Student.roll_no = Course.roll_no;
+
+-- RIGHT OUTER JOIN
+SELECT Student.roll_no, stu_name, course_name
+FROM Student
+RIGHT OUTER JOIN Course
+ON Student.roll_no = Course.roll_no;
+
+-- FULL OUTER JOIN
+SELECT Student.roll_no, stu_name, course_name
+FROM Student
+FULL OUTER JOIN Course
+ON Student.roll_no = Course.roll_no;
