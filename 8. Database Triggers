@@ -1,0 +1,95 @@
+
+CONNECT SYS AS SYSDBA;
+
+
+CREATE USER MOHAN IDENTIFIED BY mohan123;
+GRANT CREATE SESSION TO MOHAN;
+GRANT CREATE TABLE TO MOHAN;
+GRANT CREATE TRIGGER TO MOHAN;
+ALTER USER MOHAN QUOTA UNLIMITED ON USERS;
+CONNECT MOHAN/mohan123;
+SHOW USER;
+---------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE Employee (
+    emp_id NUMBER(5) PRIMARY KEY,
+    emp_name VARCHAR2(20),
+    emp_dept VARCHAR2(20),
+    emp_salary NUMBER(8)
+);
+
+-- CREATE LOG TABLE
+CREATE TABLE Employee_Log (
+    emp_id NUMBER(5),
+    operation VARCHAR2(20),
+    old_salary NUMBER(8),
+    new_salary NUMBER(8),
+    operation_date DATE
+);
+
+INSERT INTO Employee VALUES (101, 'SAM', 'SALES', 30000);
+INSERT INTO Employee VALUES (102, 'ARJUN', 'HR', 40000);
+INSERT INTO Employee VALUES (103, 'KAMAL', 'IT', 35000);
+INSERT INTO Employee VALUES (104, 'BALA', 'MCA', 45000);
+INSERT INTO Employee VALUES (105, 'RAJ', 'FINANCE', 50000);
+
+COMMIT;
+
+-- INSERT TRIGGER
+CREATE OR REPLACE TRIGGER trg_insert
+AFTER INSERT ON Employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO Employee_Log
+    VALUES (:NEW.emp_id, 'INSERT', NULL,
+            :NEW.emp_salary, SYSDATE);
+END;
+/
+
+-- UPDATE TRIGGER
+CREATE OR REPLACE TRIGGER trg_update
+AFTER UPDATE ON Employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO Employee_Log
+    VALUES (:NEW.emp_id, 'UPDATE',
+            :OLD.emp_salary, :NEW.emp_salary, SYSDATE);
+END;
+/
+
+-- DELETE TRIGGER
+CREATE OR REPLACE TRIGGER trg_delete
+AFTER DELETE ON Employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO Employee_Log
+    VALUES (:OLD.emp_id, 'DELETE',
+            :OLD.emp_salary, NULL, SYSDATE);
+END;
+/
+
+-- INSERT OPERATION
+INSERT INTO Employee
+VALUES (106, 'KARTHI', 'IT', 38000);
+
+-- UPDATE OPERATION
+UPDATE Employee
+SET emp_salary = 55000
+WHERE emp_id = 101;
+
+-- DELETE OPERATION
+DELETE FROM Employee
+WHERE emp_id = 102;
+
+COMMIT;
+
+-- DISPLAY EMPLOYEE TABLE
+SELECT * FROM Employee;
+
+-- DISPLAY LOG TABLE
+SELECT * FROM Employee_Log;
+
+-- DISPLAY TRIGGER STATUS
+SELECT TRIGGER_NAME, STATUS
+FROM USER_TRIGGERS
+WHERE TABLE_NAME = 'EMPLOYEE';
