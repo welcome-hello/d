@@ -1,0 +1,58 @@
+CREATE TABLE Employee (
+    emp_id NUMBER(5) PRIMARY KEY,
+    emp_name VARCHAR2(10),
+    emp_dept VARCHAR2(8),
+    emp_salary NUMBER(8),
+    emp_age NUMBER(3)
+);
+
+--INSERT 5 RECORDS
+INSERT INTO Employee VALUES (101,'SAM','SALES',30000,25);
+INSERT INTO Employee VALUES (102,'ARJUN','HR',40000,28);
+INSERT INTO Employee VALUES (103,'KAMAL','IT',35000,24);
+INSERT INTO Employee VALUES (104,'BALA','MCA',45000,26);
+INSERT INTO Employee VALUES (105,'RAJ','IT',50000,30);
+
+--DISPLAY EMPLOYEE TABLE
+SELECT * FROM Employee;
+
+--CREATE USER DEFINED FUNCTION
+CREATE OR REPLACE FUNCTION Annual_Salary(id NUMBER)
+RETURN NUMBER
+IS
+    sal NUMBER;
+BEGIN
+    SELECT emp_salary * 12
+    INTO sal
+    FROM Employee
+    WHERE emp_id = id;
+
+    RETURN sal;
+END;
+/
+
+--EXECUTE FUNCTION
+SELECT Annual_Salary(101) AS Annual_Salary
+FROM DUAL;
+
+--CREATE STORED PROCEDURE
+CREATE OR REPLACE PROCEDURE Update_Salary(
+    id NUMBER,
+    amount NUMBER
+)
+IS
+BEGIN
+    UPDATE Employee
+    SET emp_salary = emp_salary + amount
+    WHERE emp_id = id;
+
+    DBMS_OUTPUT.PUT_LINE('Salary Updated Successfully');
+END;
+/
+
+--EXECUTE STORED PROCEDURE
+SET SERVEROUTPUT ON;
+EXEC Update_Salary(101,5000);
+
+--DISPLAY UPDATED EMPLOYEE TABLE
+SELECT * FROM Employee;
