@@ -1,0 +1,62 @@
+CREATE TABLE Student (
+    roll_no NUMBER(5) PRIMARY KEY,
+    stu_name VARCHAR2(10),
+    course VARCHAR2(10),
+    marks NUMBER(3),
+    city VARCHAR2(10)
+);
+
+CREATE TABLE Course (
+    course_id VARCHAR2(10) PRIMARY KEY,
+    course_name VARCHAR2(10),
+    dept VARCHAR2(10),
+    incharge VARCHAR2(10),
+    roll_no NUMBER(5),
+    FOREIGN KEY (roll_no) REFERENCES Student(roll_no)
+);
+
+INSERT INTO Student VALUES (101, 'SAM', 'MCA', 85, 'CHENNAI');
+INSERT INTO Student VALUES (102, 'ARUL', 'BCA', 75, 'MADURAI');
+INSERT INTO Student VALUES (103, 'PRIYA', 'BBA', 90, 'SALEM');
+INSERT INTO Student VALUES (104, 'KUMAR', 'BCA', 65, 'ERODE');
+INSERT INTO Student VALUES (105, 'RAJ', 'MCA', 80, 'TRICHY');
+
+INSERT INTO Course VALUES ('C101', 'JAVA', 'MCA', 'SANKAR', 101);
+INSERT INTO Course VALUES ('C102', 'PYTHON', 'BCA', 'BALA', 102);
+INSERT INTO Course VALUES ('C103', 'C', 'BBA', 'HARI', 103);
+INSERT INTO Course VALUES ('C104', 'C++', 'BCA', 'RAVI', 104);
+INSERT INTO Course VALUES ('C105', 'DBMS', 'MCA', 'KUMAR', 105);
+
+SELECT * FROM Student;
+
+SELECT * FROM Course;
+
+-- SUB-QUERY: STUDENTS ABOVE AVERAGE MARKS
+SELECT *
+FROM Student
+WHERE marks > (SELECT AVG(marks) FROM Student);
+
+-- SUB-QUERY: STUDENT WITH HIGHEST MARKS
+SELECT *
+FROM Student
+WHERE marks = (SELECT MAX(marks) FROM Student);
+
+--  SUB-QUERY: STUDENTS ENROLLED IN JAVA
+SELECT *
+FROM Student
+WHERE roll_no IN
+(SELECT roll_no FROM Course WHERE course_name = 'JAVA');
+
+-- INNER JOIN
+SELECT Student.roll_no, Student.stu_name,
+       Course.course_id, Course.course_name
+FROM Student
+INNER JOIN Course
+ON Student.roll_no = Course.roll_no;
+
+-- SIMPLE JOIN
+SELECT stu_name, course_name
+FROM Student
+JOIN Course
+ON Student.roll_no = Course.roll_no;
+
