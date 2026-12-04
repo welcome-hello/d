@@ -1,0 +1,48 @@
+CREATE TABLE Student (
+    roll_no VARCHAR2(7) PRIMARY KEY,
+    stu_name VARCHAR2(10),
+    course VARCHAR2(10),
+    age NUMBER(3),
+    city VARCHAR2(10)
+);
+
+-- INSERT STUDENT VALUES
+INSERT INTO Student VALUES ('101', 'SAM', 'MCA', 22, 'CHENNAI');
+INSERT INTO Student VALUES ('102', 'ARUL', 'BCA', 21, 'MADURAI');
+INSERT INTO Student VALUES ('103', 'PRIYA', 'BBA', 20, 'SALEM');
+INSERT INTO Student VALUES ('104', 'KUMAR', 'BCA', 23, 'ERODE');
+INSERT INTO Student VALUES ('105', 'RAJ', 'MCA', 22, 'COIMBATORE');
+
+-- CREATE COURSE TABLE
+CREATE TABLE Course (
+    roll_no VARCHAR2(7),
+    cource_id VARCHAR2(12),
+    cource_name VARCHAR2(12),
+    department VARCHAR2(6),
+    incharge_name VARCHAR2(15),
+    FOREIGN KEY (roll_no) REFERENCES Student(roll_no)
+);
+
+-- INSERT COURSE VALUES
+INSERT INTO Course VALUES ('101', 'C101', 'JAVA', 'MCA', 'SANKAR');
+INSERT INTO Course VALUES ('102', 'C102', 'PYTHON', 'BCA', 'BALA');
+INSERT INTO Course VALUES ('103', 'C103', 'C', 'BBA', 'HARI');
+INSERT INTO Course VALUES ('104', 'C104', 'C++', 'BCA', 'KARTHI');
+INSERT INTO Course VALUES ('105', 'C105', 'DBMS', 'MCA', 'RAJ');
+
+-- DISPLAY STUDENT TABLE
+SELECT * FROM Student;
+
+-- DISPLAY COURSE TABLE
+SELECT * FROM Course;
+
+-- DISPLAY STUDENT AND COURSE DETAILS USING JOIN
+SELECT Student.roll_no,
+       Student.stu_name,
+       Course.cource_id,
+       Course.cource_name,
+       Course.department,
+       Course.incharge_name
+FROM Student
+INNER JOIN Course
+ON Student.roll_no = Course.roll_no;
