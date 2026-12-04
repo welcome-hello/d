@@ -1,0 +1,55 @@
+CREATE TABLE Employee (
+    emp_id VARCHAR2(6) PRIMARY KEY,
+    emp_name VARCHAR2(10),
+    emp_dept VARCHAR2(8),
+    emp_salary NUMBER(7),
+    emp_age NUMBER(3)
+);
+
+INSERT INTO Employee VALUES ('101', 'Sam', 'Sales', 30000, 25);
+INSERT INTO Employee VALUES ('102', 'Arjun', 'HR', 40000, 28);
+INSERT INTO Employee VALUES ('103', 'Kamal', 'IT', 35000, 24);
+INSERT INTO Employee VALUES ('104', 'Str', 'HR', 40000, 26);
+INSERT INTO Employee VALUES ('105', 'Bala', 'MBA', 45000, 30);
+
+SELECT * FROM Employee;
+
+-- 4. WHERE CLAUSE
+-- Salary greater than 35000
+SELECT * FROM Employee
+WHERE emp_salary > 35000;
+
+-- Employees in HR department
+SELECT * FROM Employee
+WHERE emp_dept = 'HR';
+
+-- Salary less than 40000
+SELECT * FROM Employee
+WHERE emp_salary < 40000;
+
+-- 5. AGGREGATE FUNCTIONS
+-- Count total employees
+SELECT COUNT(*) AS Total_Employees
+FROM Employee;
+
+-- Calculate total salary
+SELECT SUM(emp_salary) AS Total_Salary
+FROM Employee;
+
+-- Calculate average salary
+SELECT AVG(emp_salary) AS Average_Salary
+FROM Employee;
+
+-- Find maximum salary
+SELECT MAX(emp_salary) AS Maximum_Salary
+FROM Employee;
+
+-- Find minimum salary
+SELECT MIN(emp_salary) AS Minimum_Salary
+FROM Employee;
+
+-- 6. AGGREGATE FUNCTION WITH WHERE CLAUSE
+-- Average salary of HR employees
+SELECT AVG(emp_salary) AS HR_Average_Salary
+FROM Employee
+WHERE emp_dept = 'HR';
