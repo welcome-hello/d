@@ -1,0 +1,77 @@
+--CONNECT AS SYS
+CONNECT SYS AS SYSDBA;
+
+--GRANT PRIVILEGES TO MOHAN
+GRANT CREATE SESSION TO MOHAN;
+GRANT CREATE TABLE TO MOHAN;
+GRANT CREATE VIEW TO MOHAN;
+GRANT CREATE TRIGGER TO MOHAN;
+
+ALTER USER MOHAN QUOTA UNLIMITED ON USERS;
+
+--CONNECT AS MOHAN
+
+CONNECT MOHAN/mohan123;
+
+CREATE TABLE Employee (
+    emp_id NUMBER(5) PRIMARY KEY,
+    emp_name VARCHAR2(20),
+    emp_dept VARCHAR2(20),
+    salary NUMBER(8),
+    city VARCHAR2(20)
+);
+
+INSERT INTO Employee VALUES (101, 'SAM', 'SALES', 30000, 'CHENNAI');
+INSERT INTO Employee VALUES (102, 'ARJUN', 'HR', 40000, 'MADURAI');
+INSERT INTO Employee VALUES (103, 'KAMAL', 'IT', 35000, 'HOSUR');
+INSERT INTO Employee VALUES (104, 'BALA', 'MCA', 45000, 'SALEM');
+INSERT INTO Employee VALUES (105, 'PRIYA', 'IT', 50000, 'CHENNAI');
+
+SELECT * FROM Employee;
+
+--CREATE VIEW
+CREATE VIEW Employee_View AS
+SELECT emp_id, emp_name, emp_dept, salary
+FROM Employee;
+
+--DISPLAY VIEW
+SELECT * FROM Employee_View;
+
+--CREATE INDEX ON DEPARTMENT
+CREATE INDEX idx_emp_dept
+ON Employee(emp_dept);
+
+--CREATE INDEX ON EMPLOYEE NAME
+CREATE INDEX idx_emp_name
+ON Employee(emp_name);
+
+-- SEARCH BY DEPARTMENT
+SELECT * FROM Employee
+WHERE emp_dept = 'IT';
+
+--SEARCH BY EMPLOYEE NAME
+SELECT * FROM Employee
+WHERE emp_name = 'SAM';
+
+--DISPLAY INDEX DETAILS
+SELECT index_name, table_name, column_name
+FROM USER_IND_COLUMNS
+WHERE table_name = 'EMPLOYEE';
+
+--DISPLAY VIEW DETAILS
+SELECT view_name
+FROM USER_VIEWS
+WHERE view_name = 'EMPLOYEE_VIEW';
+
+-- DISPLAY SELECTED VIEW RECORDS
+SELECT emp_id, emp_name, salary
+FROM Employee_View
+WHERE salary > 35000;
+
+SELECT object_name, object_type
+FROM USER_OBJECTS
+WHERE object_name = 'EMPLOYEE_VIEW';
+
+CREATE VIEW Employee_View AS
+SELECT emp_id, emp_name, emp_dept, salary
+FROM Employee;
