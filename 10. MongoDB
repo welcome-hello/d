@@ -1,0 +1,43 @@
+// SELECT DATABASE
+use student_database
+
+// INSERT ONE DOCUMENT
+db.Record_Student.insertOne({ RegNo: 1001, Name: "Kumar" })
+
+// INSERT MANY DOCUMENTS
+db.Record_Student.insertMany([
+  { RegNo: 1002, Name: "Ravi" },
+  { RegNo: 1003, Name: "Arun" }
+])
+
+// INSERT ONE DOCUMENT
+db.Record_Student.insertOne({ RegNo: 1004, Name: "Priya" })
+
+// DISPLAY ALL DOCUMENTS
+db.Record_Student.find()
+
+// FIND STUDENT
+db.Record_Student.find({ RegNo: 1001 })
+
+
+// UPDATE NAME
+db.Record_Student.updateOne(
+  { RegNo: 1001 },
+  { $set: { Name: "Kumar" } }
+)
+
+// UPDATE ATTENDANCE
+db.Record_Student.updateOne(
+  { RegNo: 1002 },
+  { $set: { Attendance: 95 } }
+)
+db.Record_Student.find()
+
+// DELETE ONE DOCUMENT
+db.Record_Student.deleteOne({ RegNo: 1001 })
+
+// DELETE MANY DOCUMENTS
+db.Record_Student.deleteMany({ Name: "Ravi" })
+
+// DISPLAY FINAL COLLECTION
+db.Record_Student.find()
